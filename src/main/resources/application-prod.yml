@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/ratelimiter}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 15000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+logging:
+  level:
+    root: WARN
+    com.example.rate_limiter_service: INFO
+  pattern:
+    console: "%d{ISO8601} %p %t %c : %m%n"
+
+rate-limiter:
+  fail-safe-mode: ${FAIL_SAFE_MODE:FAIL_OPEN}
+  decision-logging-enabled: ${DECISION_LOGGING_ENABLED:true}
+  decision-log-batch-size: ${DECISION_LOG_BATCH_SIZE:100}
+  metrics-enabled: true
+  connection-timeout-ms: 15000
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true

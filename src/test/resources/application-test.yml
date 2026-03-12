@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    # Will be overridden by testcontainers
+    url: jdbc:postgresql://localhost:5432/test
+    username: test
+    password: test
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: WARN
+    com.example.rate_limiter_service: DEBUG
+
+rate-limiter:
+  fail-safe-mode: FAIL_OPEN
+  decision-logging-enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus

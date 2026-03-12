@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ratelimiter
+    username: postgres
+    password: postgres
+
+logging:
+  level:
+    root: INFO
+    com.example.rate_limiter_service: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.jdbc: DEBUG
+
+rate-limiter:
+  fail-safe-mode: FAIL_OPEN
+  decision-logging-enabled: true
+
+server:
+  port: 8080

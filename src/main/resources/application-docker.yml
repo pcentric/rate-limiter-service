@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/ratelimiter
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+
+logging:
+  level:
+    root: INFO
+    com.example.rate_limiter_service: INFO
+
+rate-limiter:
+  fail-safe-mode: FAIL_OPEN
+  decision-logging-enabled: true
+
+server:
+  port: 8080
