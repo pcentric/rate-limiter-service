@@ -1,7 +1,5 @@
--- Clear existing data
-TRUNCATE TABLE rl_policy RESTART IDENTITY;
-TRUNCATE TABLE rl_bucket;
-TRUNCATE TABLE rl_decision_log;
+-- Clear existing data with CASCADE to handle foreign key constraints
+TRUNCATE TABLE rl_policy RESTART IDENTITY CASCADE;
 
 -- Insert Tenant 1 Policies
 INSERT INTO rl_policy (
